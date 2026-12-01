@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Bus Travel Booking Management API",
+    "description": "CRUD and report endpoint checks for the Bus Travel Booking Spring Boot project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "bookingId", "value": "1" },
+    { "key": "travelDate", "value": "2026-12-15" }
+  ],
+  "item": [
+    {
+      "name": "Create ticket (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"passengerName\": \"Ananya Shetty\",\n  \"busNumber\": \"KA-19-1234\",\n  \"source\": \"Mysuru\",\n  \"destination\": \"Bengaluru\",\n  \"travelDate\": \"{{travelDate}}\",\n  \"seatNumber\": 12,\n  \"ticketFare\": 450.00\n}" },
+        "url": "{{baseUrl}}/api/v1/bus-bookings"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created with HTTP 201', () => pm.response.to.have.status(201));", "const data = pm.response.json();", "if (data.bookingId) pm.collectionVariables.set('bookingId', data.bookingId);"] } }]
+    },
+    { "name": "List tickets (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bus-bookings" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('List returns HTTP 200', () => pm.response.to.have.status(200));", "pm.test('Response is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"] } }] },
+    { "name": "Get ticket by ID (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bus-bookings/{{bookingId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Get by ID returns HTTP 200', () => pm.response.to.have.status(200));"] } }] },
+    { "name": "Update ticket (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"passengerName\": \"Ananya Shetty\",\n  \"busNumber\": \"KA-19-1234\",\n  \"source\": \"Mysuru\",\n  \"destination\": \"Bengaluru\",\n  \"travelDate\": \"{{travelDate}}\",\n  \"seatNumber\": 13,\n  \"ticketFare\": 475.00\n}" }, "url": "{{baseUrl}}/api/v1/bus-bookings/{{bookingId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Update returns HTTP 200', () => pm.response.to.have.status(200));"] } }] },
+    { "name": "Route report (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bus-bookings/reports/route?source=Mysuru&dest=Bengaluru" } },
+    { "name": "Date report (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bus-bookings/reports/date?travelDate={{travelDate}}" } },
+    { "name": "Passenger report (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/bus-bookings/reports/passenger?passengerName=Ananya%20Shetty" } },
+    { "name": "Cancel ticket (204)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/bus-bookings/{{bookingId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Delete returns HTTP 204', () => pm.response.to.have.status(204));"] } }] }
+  ]
+}

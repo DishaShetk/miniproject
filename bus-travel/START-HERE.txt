@@ -1,0 +1,29 @@
+BUS TRAVEL BOOKING - START HERE
+
+1. Extract this ZIP file.
+2. Open Eclipse IDE.
+3. Select File > Import > Maven > Existing Maven Projects.
+4. Browse to the extracted bus-travel folder and click Finish.
+5. Wait for Maven dependencies to finish downloading.
+6. In Package Explorer, open src/main/java > com.example.bustravel > BusTravelApplication.java.
+7. Right-click BusTravelApplication.java > Run As > Java Application.
+8. Wait until the console shows that Spring Boot has started on port 8080.
+9. Open http://localhost:8080/ in Chrome or Edge.
+
+IMPORTANT:
+- Keep the Spring Boot application running while using the website.
+- Do not open index.html directly from the folder. Open http://localhost:8080/.
+- Default database is embedded H2. Booking records are stored in the runtime-data folder.
+- If port 8080 is already in use, stop the other application using that port and restart this project.
+
+TABS:
+Add: create a booking.
+Edit: click Edit beside a booking, change fields, then Update booking.
+Delete: click Delete beside a booking and confirm.
+All Bookings: view/search all bookings; Edit buttons are also available here.
+Reports: generate all-booking, route, date, and passenger reports.
+
+Validation:
+Passenger names and city names must contain letters (not only digits). Seat must be 1-50.
+Fare must be greater than zero. Travel date must be today or a future date.
+The same seat cannot be booked twice for the same bus and travel date.
